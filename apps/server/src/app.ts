@@ -1,6 +1,8 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+
 import { healthRoutes } from "./routes/health.js";
+import { recordRoutes } from "./routes/records.js";
 
 export async function buildApp() {
   const app = Fastify({
@@ -12,6 +14,7 @@ export async function buildApp() {
   });
 
   await app.register(healthRoutes);
+  await app.register(recordRoutes);
 
   return app;
 }
