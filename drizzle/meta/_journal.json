@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1784992038917,
+      "tag": "0000_workable_chameleon",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1785596820400,
+      "tag": "0001_record_attachments_staging",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1785596820401,
+      "tag": "0002_items_rrule",
+      "breakpoints": true
+    }
+  ]
+}

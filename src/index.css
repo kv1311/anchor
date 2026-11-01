@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+@layer base {
+  :root {
+    --bg-paper: #111316;
+    --surface-paper: #191B1F;
+    --surface-secondary: #22252A;
+    --text-primary: #EDEDED;
+    --text-secondary: #8C929D;
+    --border-paper: #2D3138;
+    --accent-olive: #FF3B00;
+    --accent-olive-hover: #CC2F00;
+    --danger-rust: #E63946;
+    --warning-amber: #FFB703;
+    --success-sage: #06D6A0;
+  }
+  body {
+    background-color: var(--bg-paper);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-paper);
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+.anchor-card {
+  background-color: var(--surface-paper);
+  border: 1px solid var(--border-paper);
+  border-radius: 0px; 
+  box-shadow: none;
+}
+.anchor-input {
+  background-color: var(--surface-paper);
+  border: 1px solid var(--border-paper);
+  border-radius: 0px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+.anchor-input:focus {
+  outline: none;
+  border-color: var(--accent-olive);
+  box-shadow: none;
+}

@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    container_name: anchor-app
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://anchor_user:anchor_password@db:5432/anchor_db
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      NTFY_TOPIC_URL: ${NTFY_TOPIC_URL}
+      APP_URL: ${APP_URL}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - ./uploads:/app/uploads
+    # --- CHANGED HERE: Using drizzle-kit push to prevent exit code 1 ---
+    command: >
+      sh -c "bunx drizzle-kit push --force && bun run start"
+
+  db:
+    image: postgres:17-alpine
+    container_name: anchor-db
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: anchor_user
+      POSTGRES_PASSWORD: anchor_password
+      POSTGRES_DB: anchor_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anchor_user -d anchor_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
